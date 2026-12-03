@@ -1,0 +1,73 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ------------------------- ROOT VARIABLES --------------------------- */
+
+:root {
+  --green: #fff;
+}
+
+/* ------------------------- TYPOGRAPHIES --------------------------- */
+
+/* ------------------------- GENERAL --------------------------- */
+
+body {
+  margin: 0;
+  /* font-family: Georgia, serif; */
+  /* background: #f2efe9; */
+  /* color: #222; */
+  overflow-x: hidden; /* évite une barre de scroll horizontale */
+}
+
+/* ------------------------- GENERAL --------------------------- */
+
+/* ------------------------- NAV BAR --------------------------- */
+
+/* ------------------------- CLAUDE --------------------------- */
+
+/* Sections verticales normales (haut et bas de page) */
+.vertical {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+
+/* Section horizontale : elle prend tout l'écran
+       et GSAP la "fige" pendant que la piste glisse */
+.horizontal {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* La piste est très large : c'est elle qui se déplace vers la gauche */
+.track {
+  position: relative; /* sert de repère pour les éléments en absolute */
+  width: 300vw; /* 3 écrans de large */
+  height: 100%;
+}
+
+/* Chaque élément est placé librement avec left et top */
+.item {
+  position: absolute;
+}
+
+.item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.texte {
+  font-size: 1.5rem;
+  width: 20vw;
+}
+
+.titre {
+  font-size: 8rem;
+}
