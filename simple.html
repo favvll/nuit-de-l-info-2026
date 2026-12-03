@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scroll horizontal simple</title>
+
+  <style>
+    /* Remise à zéro de base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background: #f2efe9;
+      color: #222;
+      overflow-x: hidden; /* évite une barre de scroll horizontale */
+    }
+
+    /* Sections verticales normales (haut et bas de page) */
+    .vertical {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    /* Section horizontale : elle prend tout l'écran
+       et GSAP la "fige" pendant que la piste glisse */
+    .horizontal {
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* La piste est très large : c'est elle qui se déplace vers la gauche */
+    .track {
+      position: relative; /* sert de repère pour les éléments en absolute */
+      width: 300vw;       /* 3 écrans de large */
+      height: 100%;
+    }
+
+    /* Chaque élément est placé librement avec left et top */
+    .item {
+      position: absolute;
+    }
+
+    .item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .texte {
+      font-size: 1.5rem;
+      width: 20vw;
+    }
+
+    .titre {
+      font-size: 8rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Section verticale du haut -->
+  <section class="vertical">
+    <h1>Bienvenue</h1>
+  </section>
+
+
+  <!-- ========== SECTION HORIZONTALE 1 ========== -->
+  <section class="horizontal">
+    <div class="track">
+
+      <!-- left = position horizontale, top = position verticale -->
+      <h2 class="item titre" style="left: 5vw; top: 35vh;">Un</h2>
+
+      <div class="item" style="left: 40vw; top: 10vh; width: 20vw; height: 50vh;">
+        <img src="https://picsum.photos/seed/a1/600/800" alt="">
+      </div>
+
+      <p class="item texte" style="left: 65vw; top: 20vh;">
+        Un texte placé à un endroit précis de la page.
+      </p>
+
+      <div class="item" style="left: 100vw; top: 40vh; width: 25vw; height: 45vh;">
+        <img src="https://picsum.photos/seed/a2/800/600" alt="">
+      </div>
+
+      <div class="item" style="left: 160vw; top: 10vh; width: 18vw; height: 40vh;">
+        <img src="https://picsum.photos/seed/a3/600/700" alt="">
+      </div>
+
+      <p class="item texte" style="left: 200vw; top: 60vh;">
+        Un autre texte, plus loin sur la piste.
+      </p>
+
+      <div class="item" style="left: 240vw; top: 15vh; width: 30vw; height: 55vh;">
+        <img src="https://picsum.photos/seed/a4/900/700" alt="">
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========== SECTION HORIZONTALE 2 ========== -->
+  <section class="horizontal">
+    <div class="track">
+
+      <h2 class="item titre" style="left: 5vw; top: 35vh;">Deux</h2>
+
+      <div class="item" style="left: 45vw; top: 45vh; width: 22vw; height: 40vh;">
+        <img src="https://picsum.photos/seed/b1/700/600" alt="">
+      </div>
+
+      <p class="item texte" style="left: 75vw; top: 12vh;">
+        Chaque élément a sa propre position.
+      </p>
+
+      <div class="item" style="left: 110vw; top: 8vh; width: 20vw; height: 55vh;">
+        <img src="https://picsum.photos/seed/b2/600/900" alt="">
+      </div>
+
+      <div class="item" style="left: 150vw; top: 50vh; width: 26vw; height: 38vh;">
+        <img src="https://picsum.photos/seed/b3/800/600" alt="">
+      </div>
+
+      <p class="item texte" style="left: 195vw; top: 25vh;">
+        Modifiez les valeurs pour changer la composition.
+      </p>
+
+      <div class="item" style="left: 235vw; top: 10vh; width: 28vw; height: 60vh;">
+        <img src="https://picsum.photos/seed/b4/900/900" alt="">
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========== SECTION HORIZONTALE 3 ========== -->
+  <section class="horizontal">
+    <div class="track">
+
+      <h2 class="item titre" style="left: 5vw; top: 35vh;">Trois</h2>
+
+      <div class="item" style="left: 42vw; top: 12vh; width: 24vw; height: 45vh;">
+        <img src="https://picsum.photos/seed/c1/800/700" alt="">
+      </div>
+
+      <div class="item" style="left: 70vw; top: 55vh; width: 15vw; height: 30vh;">
+        <img src="https://picsum.photos/seed/c2/500/500" alt="">
+      </div>
+
+      <p class="item texte" style="left: 105vw; top: 18vh;">
+        Dernier groupe d'éléments.
+      </p>
+
+      <div class="item" style="left: 140vw; top: 35vh; width: 22vw; height: 50vh;">
+        <img src="https://picsum.photos/seed/c3/600/800" alt="">
+      </div>
+
+      <div class="item" style="left: 190vw; top: 8vh; width: 30vw; height: 42vh;">
+        <img src="https://picsum.photos/seed/c4/900/600" alt="">
+      </div>
+
+      <p class="item texte" style="left: 230vw; top: 60vh;">
+        Fin de la galerie.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- Section verticale du bas -->
+  <section class="vertical">
+    <h2>Fin</h2>
+  </section>
+
+
+  <!-- On charge GSAP, puis son plugin ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    // On active le plugin ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // On récupère toutes les sections horizontales
+    const sections = document.querySelectorAll(".horizontal");
+
+    // Pour chaque section, on crée la même animation
+    sections.forEach(function (section) {
+
+      // La piste qui va se déplacer
+      const track = section.querySelector(".track");
+
+      // Distance à parcourir = largeur de la piste - largeur de l'écran
+      const distance = track.scrollWidth - window.innerWidth;
+
+      gsap.to(track, {
+        x: -distance,      // on déplace la piste vers la gauche
+        ease: "none",      // vitesse constante, liée au scroll
+
+        scrollTrigger: {
+          trigger: section,          // l'animation démarre avec cette section
+          start: "top top",          // quand le haut de la section touche le haut de l'écran
+          end: "+=" + distance,      // le scroll vertical dure aussi longtemps que la distance
+          pin: true,                 // la section reste fixe pendant l'animation
+          scrub: 1                   // le mouvement suit le scroll avec 1 seconde de douceur
+        }
+      });
+
+    });
+  </script>
+
+</body>
+</html>

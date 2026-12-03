@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll horizontal GSAP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EDE8DF; --ink:#1E2A24; --paper:#FBF9F4; --accent:#2F5D50;
+    --serif:'Fraunces',Georgia,serif; --sans:'Work Sans',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html.lenis{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+
+  /* Sections verticales classiques */
+  .vsection{min-height:100vh;display:grid;place-items:center;padding:10vh 6vw;text-align:center}
+  .vsection h1,.vsection h2{font-family:var(--serif);font-weight:700;font-size:clamp(3rem,9vw,8rem);line-height:.95;letter-spacing:-.03em}
+  .vsection p{margin-top:2rem;max-width:42ch;margin-inline:auto;font-size:1.1rem;line-height:1.6}
+  .line{display:block;overflow:hidden}
+  .line > span{display:block}
+
+  /* Sections horizontales */
+  .hscroll{position:relative;height:100vh;overflow:hidden;background:var(--bg)}
+  .hscroll:nth-of-type(even){background:var(--accent);color:var(--paper)}
+  .track{position:relative;height:100%;display:flex;will-change:transform}
+  .hscroll .title{
+    position:absolute;left:5vw;top:50%;transform:translateY(-50%);
+    font-family:var(--serif);font-weight:700;font-size:clamp(4rem,14vw,13rem);
+    line-height:.9;letter-spacing:-.04em;white-space:nowrap;
+  }
+  .item{position:absolute;will-change:transform}
+  .item.img{overflow:hidden;border-radius:2px}
+  .item.txt{font-family:var(--serif);font-size:clamp(1rem,1.6vw,1.5rem);line-height:1.4}
+  .item.txt.big{font-size:clamp(1.6rem,3.4vw,3.2rem);line-height:1.1;letter-spacing:-.02em}
+  .item.txt small{display:block;margin-top:.8rem;font-family:var(--sans);font-size:.85rem;opacity:.7}
+
+  .progress{position:absolute;left:5vw;right:5vw;bottom:4vh;height:2px;background:currentColor;opacity:.15}
+  .progress i{position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(0);opacity:1}
+
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- Intro verticale -->
+<header class="vsection" id="intro">
+  <div>
+    <h1>
+      <span class="line"><span>Faire défiler</span></span>
+      <span class="line"><span>de côté</span></span>
+    </h1>
+    <p class="intro-text">Trois galeries horizontales, une seule page verticale. Descendez pour avancer.</p>
+  </div>
+</header>
+
+<!-- Les sections horizontales sont générées depuis le tableau SECTIONS (voir script) -->
+<main id="sections"></main>
+
+<!-- Outro verticale -->
+<footer class="vsection" id="outro">
+  <div>
+    <h2><span class="line"><span>À bientôt</span></span></h2>
+    <p>Fin de la page. Ajoutez ici votre contact ou vos liens.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ------------------------------------------------------------------
+   1. CONTENU : positions irrégulières
+   x = position horizontale (vw, dans la piste) | y = position verticale (vh)
+   w / h = taille (vw / vh) | s = vitesse parallaxe (0 = aucune, ±0.2 = léger)
+------------------------------------------------------------------- */
+const SECTIONS = [
+  { title:'Paysages', width:320, items:[
+    {t:'img', x:38, y:8,  w:22, h:46, seed:'p1', s:-.08},
+    {t:'txt', x:64, y:14, w:20, text:'Une lumière rasante sur la crête, avant que la brume ne se lève.', small:'Notes de terrain'},
+    {t:'img', x:70, y:46, w:16, h:34, seed:'p2', s:.12},
+    {t:'img', x:100,y:12, w:30, h:38, seed:'p3', s:.05},
+    {t:'txt', x:104,y:58, w:26, big:1, text:'Le temps long du paysage'},
+    {t:'img', x:138,y:52, w:14, h:28, seed:'p4', s:-.12},
+    {t:'img', x:158,y:10, w:18, h:58, seed:'p5', s:.1},
+    {t:'txt', x:182,y:20, w:18, text:'Chaque vallée garde la trace de ceux qui l’ont traversée.'},
+    {t:'img', x:184,y:50, w:26, h:34, seed:'p6', s:-.06},
+    {t:'img', x:222,y:14, w:20, h:30, seed:'p7', s:.14},
+    {t:'txt', x:226,y:54, w:22, big:1, text:'Marcher, regarder, noter.'},
+    {t:'img', x:254,y:20, w:24, h:52, seed:'p8', s:-.05}
+  ]},
+  { title:'Matières', width:300, items:[
+    {t:'txt', x:40, y:18, w:22, big:1, text:'Pierre, bois, lin, verre.'},
+    {t:'img', x:44, y:44, w:20, h:40, seed:'m1', s:.1},
+    {t:'img', x:72, y:10, w:16, h:30, seed:'m2', s:-.1},
+    {t:'img', x:76, y:46, w:28, h:36, seed:'m3', s:.06},
+    {t:'txt', x:110,y:16, w:20, text:'Des textures observées de près, photographiées à la lumière du jour.', small:'Atelier, 2026'},
+    {t:'img', x:114,y:48, w:18, h:34, seed:'m4', s:-.12},
+    {t:'img', x:142,y:8,  w:26, h:44, seed:'m5', s:.04},
+    {t:'img', x:176,y:40, w:16, h:30, seed:'m6', s:.14},
+    {t:'txt', x:178,y:12, w:20, text:'La main reconnaît ce que l’œil ne voit pas encore.'},
+    {t:'img', x:200,y:16, w:22, h:56, seed:'m7', s:-.07},
+    {t:'txt', x:230,y:60, w:24, big:1, text:'Toucher pour comprendre'},
+    {t:'img', x:236,y:12, w:28, h:36, seed:'m8', s:.09}
+  ]},
+  { title:'Portraits', width:300, items:[
+    {t:'img', x:40, y:10, w:18, h:52, seed:'r1', s:-.06},
+    {t:'txt', x:64, y:18, w:22, text:'Des visages croisés au détour d’un marché, d’un atelier, d’une gare.'},
+    {t:'img', x:66, y:48, w:20, h:34, seed:'r2', s:.12},
+    {t:'img', x:96, y:14, w:24, h:40, seed:'r3', s:.05},
+    {t:'txt', x:98, y:62, w:24, big:1, text:'Regarder quelqu’un, vraiment.'},
+    {t:'img', x:132,y:44, w:16, h:36, seed:'r4', s:-.14},
+    {t:'img', x:156,y:8,  w:20, h:44, seed:'r5', s:.08},
+    {t:'txt', x:182,y:16, w:20, text:'Un portrait dit autant de celui qui regarde que de celui qui pose.', small:'Journal'},
+    {t:'img', x:184,y:46, w:28, h:38, seed:'r6', s:-.05},
+    {t:'img', x:220,y:12, w:16, h:30, seed:'r7', s:.13},
+    {t:'img', x:222,y:50, w:24, h:34, seed:'r8', s:-.09},
+    {t:'txt', x:254,y:30, w:22, big:1, text:'Merci d’avoir fait défiler.'}
+  ]}
+];
+
+/* ------------------------------------------------------------------
+   2. GÉNÉRATION DU DOM
+------------------------------------------------------------------- */
+const root = document.getElementById('sections');
+SECTIONS.forEach(sec => {
+  const el = document.createElement('section');
+  el.className = 'hscroll';
+  const items = sec.items.map(it => {
+    const pos = `left:${it.x}vw;top:${it.y}vh;width:${it.w}vw;`;
+    if (it.t === 'img') {
+      return `<div class="item img" data-speed="${it.s||0}" style="${pos}height:${it.h}vh">
+        <img src="https://picsum.photos/seed/${it.seed}/800/1000" alt="" loading="lazy"></div>`;
+    }
+    return `<div class="item txt ${it.big?'big':''}" data-speed="0.05" style="${pos}">
+      ${it.text}${it.small?`<small>${it.small}</small>`:''}</div>`;
+  }).join('');
+  el.innerHTML = `
+    <div class="track" style="width:${sec.width}vw">
+      <h2 class="title">${sec.title}</h2>
+      ${items}
+    </div>
+    <div class="progress"><i></i></div>`;
+  root.appendChild(el);
+});
+
+/* ------------------------------------------------------------------
+   3. SMOOTH SCROLL (Lenis branché sur le ticker GSAP)
+------------------------------------------------------------------- */
+gsap.registerPlugin(ScrollTrigger);
+
+const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+
+/* ------------------------------------------------------------------
+   4. ANIMATIONS
+------------------------------------------------------------------- */
+// Intro : une seule séquence au chargement
+gsap.from('#intro .line > span', { yPercent:110, duration:1.2, ease:'power4.out', stagger:.12 });
+gsap.from('.intro-text', { opacity:0, y:20, duration:1, delay:.6, ease:'power2.out' });
+
+// Outro : titre qui se révèle au scroll
+gsap.from('#outro .line > span', {
+  yPercent:110, duration:1.1, ease:'power4.out',
+  scrollTrigger:{ trigger:'#outro', start:'top 60%' }
+});
+
+// Sections horizontales
+const mm = gsap.matchMedia();
+mm.add('(prefers-reduced-motion: no-preference)', () => {
+
+  gsap.utils.toArray('.hscroll').forEach(section => {
+    const track = section.querySelector('.track');
+    const bar   = section.querySelector('.progress i');
+    const distance = () => track.scrollWidth - window.innerWidth;
+
+    // Le mouvement horizontal piloté par le scroll vertical
+    const scrollTween = gsap.to(track, {
+      x: () => -distance(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: () => '+=' + distance(),
+        pin: true,
+        scrub: 1,                    // inertie : le mouvement "rattrape" le scroll
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
+        onUpdate: self => gsap.set(bar, { scaleX: self.progress })
+      }
+    });
+
+    // Parallaxe individuelle de chaque élément (vitesse = data-speed)
+    section.querySelectorAll('.item').forEach(item => {
+      const speed = parseFloat(item.dataset.speed) || 0;
+      if (speed) {
+        gsap.to(item, {
+          x: () => speed * window.innerWidth,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: item,
+            containerAnimation: scrollTween,
+            start: 'left right',
+            end: 'right left',
+            scrub: true
+          }
+        });
+      }
+
+      // Apparition à l'entrée dans l'écran
+      const target = item.classList.contains('img') ? item.querySelector('img') : item;
+      gsap.from(target, {
+        opacity: 0,
+        scale: item.classList.contains('img') ? 1.25 : 1,
+        y: item.classList.contains('img') ? 0 : 30,
+        duration: 1.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: item,
+          containerAnimation: scrollTween,
+          start: 'left 92%',
+          toggleActions: 'play none none reverse'
+        }
+      });
+    });
+
+    // Le grand titre glisse légèrement plus lentement que la piste
+    gsap.to(section.querySelector('.title'), {
+      x: () => distance() * 0.25,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: () => '+=' + distance(),
+        scrub: true,
+        invalidateOnRefresh: true
+      }
+    });
+  });
+});
+
+// Recalcule tout une fois les images chargées
+window.addEventListener('load', () => ScrollTrigger.refresh());
+</script>
+</body>
+</html>
