@@ -1,6 +1,7 @@
 > Projet réalisé pendant la **Nuit de l'Info 2026** (20ᵉ édition, du 3 décembre 2026 à 16h39 au 4 décembre 2026 à 8h01).
 
-**Site en ligne :** https://favvll.github.io/prometheus/
+**Site en ligne :** [lien GitHub Pages à compléter]
+![[Desktop - 6 1.jpg]]
 ## Sommaire
 
 - [À propos](#%C3%A0-propos)
