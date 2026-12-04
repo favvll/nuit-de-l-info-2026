@@ -17,24 +17,12 @@ html { background: #050505; }
 /* Fond animé (ville + dessins + cendres), dessiné dans un canvas derrière le jeu */
 #fond { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
 
-html, body { height: 100%; }
-body {
-  margin: 0;
-  overflow: hidden;                 /* pas de scroll */
-  background: var(--fond);
-  color: var(--trait);
-  font-family: "Gaegu", "Comic Sans MS", cursive;
-  font-size: clamp(15px, 2.4vh, 20px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2vh 2vw;
-}
+/* (règles globales sur html/body retirées : elles cassaient tout le site) */
 
 /* Grain de fond, comme sur les maquettes */
-body::after {
+#intro::after {
   content: "";
-  position: fixed; inset: -100px;
+  position: absolute; inset: -100px;
   pointer-events: none;
   z-index: 30;
   opacity: .12;
@@ -85,7 +73,7 @@ canvas#roue { display: block; width: var(--roue); height: var(--roue); }
   scrollbar-width: none;
 }
 
-h1 {
+#ecran-jeu h1 {
   margin: 0 0 1vh;
   font-family: "Rubik", Arial, sans-serif;
   font-weight: 600;
@@ -93,20 +81,20 @@ h1 {
   text-align: center;
   letter-spacing: .5px;
 }
-h2 { font-size: 1.05em; margin: clamp(8px, 2vh, 20px) 0 6px; font-weight: 700; }
+#ecran-jeu h2 { font-size: 1.05em; margin: clamp(8px, 2vh, 20px) 0 6px; font-weight: 700; }
 .regles { margin: 0; line-height: 1.25; text-align: center; }
 
 /* Boutons (cadre fin) */
-button {
+#ecran-jeu button {
   background: transparent;
   color: var(--trait);
   border: 1px solid var(--trait);
   font-family: inherit;
   cursor: pointer;
 }
-button:hover { background: #1c1c1c; }
-button:focus-visible { outline: 2px dashed var(--trait); outline-offset: 3px; }
-button.choisi { font-weight: 700; box-shadow: 0 0 12px rgba(255,255,255,.6); }
+#ecran-jeu button:hover { background: #1c1c1c; }
+#ecran-jeu button:focus-visible { outline: 2px dashed var(--trait); outline-offset: 3px; }
+#ecran-jeu button.choisi { font-weight: 700; box-shadow: 0 0 12px rgba(255,255,255,.6); }
 .noir.choisi, .vert.choisi { color: #fff; text-shadow: 0 0 8px #fff; }   /* texte blanc quand Noir est sélectionné */
 
 .couleurs { display: flex; gap: 10px; }
@@ -199,7 +187,7 @@ button.choisi { font-weight: 700; box-shadow: 0 0 12px rgba(255,255,255,.6); }
 #gameover button { padding: 10px 30px; font-size: 22px; }
 
 @media (prefers-reduced-motion: reduce) {
-  body::after { animation: none; }
+  #intro::after { animation: none; }
   .glitch, .glitch::before, .glitch::after { animation: none; }
 }
 
@@ -228,13 +216,16 @@ button.choisi { font-weight: 700; box-shadow: 0 0 12px rgba(255,255,255,.6); }
 :root { --jaune: #f0b400; }
 
 #intro {
-  position: fixed; inset: 0;
-  z-index: 20;
+  position: relative;          /* section normale dans la page (plus plein écran fixe) */
+  height: 100vh;
+  overflow: hidden;
+  color: var(--trait);
+  font-family: "Gaegu", "Comic Sans MS", cursive;
   background: #050505;
   border-top: 5px solid var(--jaune);
   transition: opacity .9s ease;
 }
-#intro.sortie {
+#intro.sortie { /* utilisé seulement si le jeu est branché */
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -245,7 +236,7 @@ button.choisi { font-weight: 700; box-shadow: 0 0 12px rgba(255,255,255,.6); }
 #ville { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* La piste glisse de gauche à droite : un rectangle = un écran */
-.carrousel { position: absolute; inset: 0; overflow: hidden; }
+.carrousel { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; }
 .piste {
   display: flex;
   height: 100%;

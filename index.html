@@ -13,20 +13,18 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="style2.css" />
     <link rel="stylesheet" href="style3.css" />
-    <script src="script.js"></script>
   </head>
   <body>
-    
-      <nav class="navbar">
-        <ul>
-          <li class="homepage"><a href="index.html">Accueil</a></li>
-          <li><a href="index.html#limbes">Limbes</a></li>
-          <li><a href="index.html#abyme">Abyme</a></li>
-          <li><a href="index.html#blackout">Blackout</a></li>
-          <li><a href="index.html#redemption">Rédemption</a></li>
-        </ul>
-      </nav>
-      <div class="accueil">
+    <nav class="navbar">
+      <ul>
+        <li class="homepage"><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#limbes">Limbes</a></li>
+        <li><a href="index.html#abyme">Abyme</a></li>
+        <li><a href="index.html#blackout">Blackout</a></li>
+        <li><a href="index.html#redemption">Rédemption</a></li>
+      </ul>
+    </nav>
+    <div class="accueil">
       <header class="bar header">
         <a class="brand" href="index.html" aria-label="Prometheus – accueil">
           <img src="images/alien.png" alt="" class="brand__logo" />
@@ -253,149 +251,123 @@
       </div>
     </section>
 
-      <!-- ================= INTRO : 3 rectangles à swiper ================= -->
-  <section id="intro">
-    <canvas id="ville"></canvas>
+    <!-- ================= INTRO : 3 rectangles à swiper ================= -->
+    <section id="intro">
+      <canvas id="ville"></canvas>
 
-    <div class="carrousel" id="carrousel">
-      <div class="piste" id="piste">
+      <div class="carrousel" id="carrousel">
+        <div class="piste" id="piste">
+          <!-- Rectangle 1 : le texte -->
+          <article class="diapo">
+            <div class="cadre">
+              <h2 class="titre">LE BLACKOUT</h2>
+              <p>
+                EN 2031, une des inovations de l'homme vint bouleverser
+                l'équilibre social, plongeant l'humanité dans une période
+                sombre, et ce pendant cinq longues années.
+              </p>
+            </div>
+          </article>
 
-        <!-- Rectangle 1 : le texte -->
-        <article class="diapo">
-          <div class="cadre">
-            <h2 class="titre">LE BLACKOUT</h2>
-            <p>
-              EN 2031, une des inovations de l'homme vint bouleverser l'équilibre
-              social, plongeant l'humanité dans une période sombre, et ce pendant
-              cinq longues années.
-            </p>
-          </div>
-        </article>
+          <!-- Rectangle 2 : l'image des robots + texte -->
+          <article class="diapo">
+            <div class="cadre">
+              <img
+                id="img-robots"
+                src="robots.png"
+                alt="Des robots humanoïdes alignés"
+              />
+              <p>
+                Les robot humanoïdes autonomes.<br />
+                Ne tardent pas à se rebeller contre leurs<br />
+                créateurs, entraînant le déclin de l'ère prospère.
+              </p>
+            </div>
+          </article>
 
-        <!-- Rectangle 2 : l'image des robots + texte -->
-        <article class="diapo">
-          <div class="cadre">
-            <img id="img-robots" src="robots.png" alt="Des robots humanoïdes alignés">
-            <p>
-              Les robot humanoïdes autonomes.<br>
-              Ne tardent pas à se rebeller contre leurs<br>
-              créateurs, entraînant le déclin de l'ère prospère.
-            </p>
-          </div>
-        </article>
-
-        <!-- Rectangle 3 : le logo alien (clique dessus pour lancer le jeu) -->
-        <article class="diapo">
-          <div class="cadre">
-            <button class="alien" id="alien" aria-label="Lancer le jeu de la roulette">
-              <svg viewBox="0 0 200 232" aria-hidden="true">
-                <g fill="#d6d6d6" stroke="#d6d6d6" stroke-linecap="round">
-                  <!-- antennes -->
-                  <line x1="64" y1="84" x2="36" y2="36" stroke-width="12" />
-                  <line x1="136" y1="84" x2="164" y2="36" stroke-width="12" />
-                  <circle cx="31" cy="29" r="17" stroke="none" />
-                  <circle cx="169" cy="29" r="17" stroke="none" />
-                  <!-- tête -->
-                  <path stroke="none" d="M100 62 C152 62 177 92 177 130 C177 178 132 210 100 228
-                           C68 210 23 178 23 130 C23 92 48 62 100 62Z" />
-                </g>
-                <!-- yeux -->
-                <g fill="#050505">
-                  <ellipse cx="64" cy="142" rx="17" ry="35" transform="rotate(-28 64 142)" />
-                  <ellipse cx="136" cy="142" rx="17" ry="35" transform="rotate(28 136 142)" />
-                </g>
-              </svg>
-            </button>
-            <p class="legende">Oh tu viens de trouver un vieux appareil de l'époque. Il fonctionne encore ? Clique sur le logo pour essayer!</p>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- Flèches pour swiper -->
-      <button class="fleche gauche cache" id="prec" aria-label="Rectangle précédent">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M7 21 C14 20 24 21 33 20 M25 11 C29 15 32 18 34 20 C31 23 28 27 25 31" />
-        </svg>
-      </button>
-      <button class="fleche droite" id="suiv" aria-label="Rectangle suivant">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M7 21 C14 20 24 21 33 20 M25 11 C29 15 32 18 34 20 C31 23 28 27 25 31" />
-        </svg>
-      </button>
-    </div>
-  </section>
-
-  <!-- ================= JEU : la roulette ================= -->
-  <div id="ecran-jeu">
-    <canvas id="fond"></canvas>
-    <button id="son">Son : oui</button>
-
-    <!-- Logo du site : retour au premier rectangle -->
-    <button class="logo" id="logo" aria-label="Retour à l'accueil" title="Retour à l'accueil">
-      <svg viewBox="0 0 200 232" aria-hidden="true">
-        <g fill="#d6d6d6" stroke="#d6d6d6" stroke-linecap="round">
-          <line x1="64" y1="84" x2="36" y2="36" stroke-width="12" />
-          <line x1="136" y1="84" x2="164" y2="36" stroke-width="12" />
-          <circle cx="31" cy="29" r="17" stroke="none" />
-          <circle cx="169" cy="29" r="17" stroke="none" />
-          <path stroke="none" d="M100 62 C152 62 177 92 177 130 C177 178 132 210 100 228
-                   C68 210 23 178 23 130 C23 92 48 62 100 62Z" />
-        </g>
-        <g fill="#050505">
-          <ellipse cx="64" cy="142" rx="17" ry="35" transform="rotate(-28 64 142)" />
-          <ellipse cx="136" cy="142" rx="17" ry="35" transform="rotate(28 136 142)" />
-        </g>
-      </svg>
-    </button>
-
-    <div class="jeu">
-      <!-- GAUCHE : la roulette -->
-      <div class="cadre-roue">
-        <canvas id="roue" width="500" height="500" aria-label="Roulette"></canvas>
-      </div>
-
-      <!-- DROITE : les conditions -->
-      <div class="panneau">
-        <h1>LA ROULETTE</h1>
-        <p class="regles">
-          Mise sur une couleur (x2), un numéro (x36), ou les deux.
-          Si la bille tombe ailleurs, c'est la fin.
-        </p>
-
-        <h2>Couleur</h2>
-        <div class="couleurs">
-          <button class="blanc" data-couleur="blanc">Blanc</button>
-          <button class="noir" data-couleur="noir">Noir</button>
+          <!-- Rectangle 3 : le logo alien (clique dessus pour lancer le jeu) -->
+          <article class="diapo">
+            <div class="cadre">
+              <button
+                class="alien"
+                id="alien"
+                aria-label="Lancer le jeu de la roulette"
+              >
+                <svg viewBox="0 0 200 232" aria-hidden="true">
+                  <g fill="#d6d6d6" stroke="#d6d6d6" stroke-linecap="round">
+                    <!-- antennes -->
+                    <line x1="64" y1="84" x2="36" y2="36" stroke-width="12" />
+                    <line x1="136" y1="84" x2="164" y2="36" stroke-width="12" />
+                    <circle cx="31" cy="29" r="17" stroke="none" />
+                    <circle cx="169" cy="29" r="17" stroke="none" />
+                    <!-- tête -->
+                    <path
+                      stroke="none"
+                      d="M100 62 C152 62 177 92 177 130 C177 178 132 210 100 228
+                           C68 210 23 178 23 130 C23 92 48 62 100 62Z"
+                    />
+                  </g>
+                  <!-- yeux -->
+                  <g fill="#050505">
+                    <ellipse
+                      cx="64"
+                      cy="142"
+                      rx="17"
+                      ry="35"
+                      transform="rotate(-28 64 142)"
+                    />
+                    <ellipse
+                      cx="136"
+                      cy="142"
+                      rx="17"
+                      ry="35"
+                      transform="rotate(28 136 142)"
+                    />
+                  </g>
+                </svg>
+              </button>
+              <p class="legende">
+                Oh tu viens de trouver un vieux appareil de l'époque. Il
+                fonctionne encore ? Clique sur le logo pour essayer!
+              </p>
+            </div>
+          </article>
         </div>
 
-        <h2>Numéro</h2>
-        <div class="numeros" id="numeros"></div>
-
-        <button id="lancer">Lancer la bille</button>
-        <div id="message"></div>
+        <!-- Flèches pour swiper -->
+        <button
+          class="fleche gauche cache"
+          id="prec"
+          aria-label="Rectangle précédent"
+        >
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M7 21 C14 20 24 21 33 20 M25 11 C29 15 32 18 34 20 C31 23 28 27 25 31"
+            />
+          </svg>
+        </button>
+        <button class="fleche droite" id="suiv" aria-label="Rectangle suivant">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M7 21 C14 20 24 21 33 20 M25 11 C29 15 32 18 34 20 C31 23 28 27 25 31"
+            />
+          </svg>
+        </button>
       </div>
-    </div>
-  </div>
-
-  <div id="gameover">
-    <div class="glitch" data-text="GAME OVER">GAME OVER</div>
-    <button id="rejouer">Rejouer</button>
-  </div>
-
-
+    </section>
 
     <section class="section-redemption" id="redemption">
       <div class="header-redemption">
         <div class="title-redemption-container">
           <h3>Rédemption</h3>
           <p>
-            <b>2036-2046</b> - Après une ère sombre où l'humanité a failli disparaître, elle s'est
-            reprise en main. De cette « Grande Éclipse » est née une volonté
-            nouvelle : maîtriser la technologie au lieu de la subir. Cette salle
-            retrace cette renaissance : innovation après innovation, l'humanité
-            a rebâti son monde. Car ce ne sont pas les machines qui sauvent un
-            peuple, ce sont les hommes qui décident de se relever.
+            <b>2036-2046</b> - Après une ère sombre où l'humanité a failli
+            disparaître, elle s'est reprise en main. De cette « Grande Éclipse »
+            est née une volonté nouvelle : maîtriser la technologie au lieu de
+            la subir. Cette salle retrace cette renaissance : innovation après
+            innovation, l'humanité a rebâti son monde. Car ce ne sont pas les
+            machines qui sauvent un peuple, ce sont les hommes qui décident de
+            se relever.
           </p>
         </div>
         <img src="images/fish.png" alt="" class="img fish-one" />
@@ -475,4 +447,5 @@
       </nav>
     </footer>
   </body>
+  <script src="script.js"></script>
 </html>
