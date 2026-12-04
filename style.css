@@ -1,0 +1,378 @@
+/* * GENERAL */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background-color: var(--bg);
+}
+
+:root {
+  --bg: #1e192e;
+  --text: #ffffff;
+  --grey: #d9d9d9;
+  --font-title: "Marmelade", "Trebuchet MS", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+main,
+header,
+footer {
+  color: #fff;
+}
+
+body p {
+  max-width: 80ch;
+}
+
+/* texts */
+
+h3 {
+  font-size: 2.5rem;
+}
+
+/* * NAVBAR */
+.navbar {
+  position: sticky;
+  z-index: 100;
+  top: 10px;
+  background-color: var(--grey);
+  padding: 0.25rem;
+  margin-inline: auto;
+  border-radius: 999px;
+  border: solid #d01313 2px;
+  font-size: 1rem;
+  font-weight: 400;
+  width: fit-content;
+}
+
+.navbar ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding-inline-start: 0;
+}
+
+.navbar li {
+  list-style-type: none;
+  padding: 0.5rem 1rem;
+}
+
+.navbar a{
+  color: black;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+a {
+  text-decoration: none;
+  color: #fff;
+}
+
+/* * HERO */
+
+
+/* ---------- Header / Footer ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  /* background: var(--bg); */
+  font-family: var(--font-title);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.brand__logo {
+  height: clamp(2rem, 4vw, 3rem);
+  width: auto;
+}
+.brand__name {
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  letter-spacing: 0.04em;
+}
+
+.bar__nav {
+  display: flex;
+  gap: 0.6em;
+  font-size: clamp(1rem, 2.4vw, 1.7rem);
+  letter-spacing: 0.04em;
+}
+.bar__nav a {
+  transition: opacity 0.2s;
+}
+.bar__nav a:hover {
+  opacity: 0.7;
+}
+
+/* ---------- Hero ---------- */
+
+.accueil{
+  background-image: url(images/accueil-background.png);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hero {
+  position: relative;
+  text-align: center;
+  padding-top: clamp(2rem, 6vw, 5rem);
+}
+
+.hero__title {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(3rem, 11vw, 8rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.hero__alien {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin: clamp(0.5rem, 2vw, 1.5rem) auto 0;
+  height: clamp(3.5rem, 8vw, 6.5rem);
+  width: auto;
+}
+
+.hero__earth {
+  display: block;
+  width: 100%;
+  max-width: 1600px;
+  margin: calc(clamp(3.5rem, 8vw, 6.5rem) * -0.45) auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Contenu ---------- */
+.content {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem;
+  font-size: 0.95rem;
+}
+
+.content .intro {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.content h2 {
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.content p + p {
+  margin-top: 1.5rem;
+}
+
+.btn {
+  display: table;
+  margin: 2.5rem 0 0 auto;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--grey);
+  color: var(--bg);
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.btn:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+/* SECTION UN */
+
+
+.section-limbes{
+  background: linear-gradient(180deg,rgba(20, 88, 127, 1) 0%, rgba(42, 134, 174, 1) 100%);
+  padding-inline: 18vw;
+  color: #fff;
+}
+
+.banner-limbes{
+  display: flex;
+  flex-direction: column;
+}
+
+.banner-limbes h2{
+  font-size: 8rem;
+  text-align: center;
+  margin-bottom: 0;
+  font-family: "Almarai", sans-serif;
+}
+
+.banner-limbes{
+  font-size: 1.25em;
+}
+
+.invention-limbes{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-block: 3.2em;
+  gap: 2.25em;
+}
+
+.invention-limbes-1 div p, 
+.invention-limbes-2 div p, 
+.invention-limbes-3 div p,
+.invention-limbes-5 div p{
+  width: 35ch;
+}
+
+.invention-limbes h3{
+  margin-block: 0;
+  text-align: left;
+}
+
+.invention-limbes p{
+  width: 80ch;
+  font-size: 1.25rem;
+}
+
+.invention-limbes-1 img{
+  width: 400px;
+  height: auto;
+}
+
+.invention-limbes-4{
+  flex-direction: column;
+}
+
+.invention-limbes-4 img{
+  width: 80%;
+  height: auto;
+}
+
+/* SECTION DEUX */
+
+.section-brutalism {
+  background-color: #e7e6e2;
+  position: relative;
+}
+
+.brutalism-building {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 35%;
+  height: auto;
+  z-index: 555;
+}
+
+.brutalism-texture {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  opacity: 0.4;
+}
+
+.banner-brutalism h2 {
+  font-size: 10rem;
+  font-family: "Impact", sans-serif;
+  position: absolute;
+  top: 0%;
+  left: 28%;
+  color: #d01313;
+  margin-top: 3.75rem;
+}
+
+.banner-brutalism p {
+  position: absolute;
+  width: 70ch;
+  font-size: 1.25rem;
+  top: 50%;
+  left: 38%;
+}
+
+.banner-brutalism {
+  position: relative;
+  overflow: hidden;
+  height: 700px;
+  border-top: double 8px #d01313;
+  border-bottom: double 8px #d01313;
+}
+
+.brutalism-background {
+  position: absolute;
+  transform-origin: center;
+  transform: rotate(90deg);
+  width: 100%;
+  z-index: -1;
+}
+
+.invention {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: fit-content;
+  margin-block: 2rem;
+  gap: 3em;
+}
+
+.invention img {
+  width: 300px;
+  height: auto;
+}
+
+.invention div {
+  display: flex;
+  flex-direction: column;
+}
+
+.invention div p {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+.invention2,
+.invention4,
+.invention6 {
+  flex-direction: row-reverse;
+}
+
+.galery {
+  background-image: url(images/brutalism-background.png);
+  background-position: center;
+  background-size: cover;
+
+  padding: 2em 15vw;
+  overflow: visible;
+  position: relative;
+}
+
+/*  */
+
+
+

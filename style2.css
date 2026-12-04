@@ -1,0 +1,157 @@
+/*  REDEMPTION */
+
+.section-redemption {
+    background-color: #9CDFF3;
+    min-width: 100vh;
+    font-family: "Inter", sans-serif;
+}
+
+.section-redemption h3 {
+    font-family: "Cherry Bomb One", system-ui;
+    font-size: 4rem;
+}
+
+.header-redemption {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    color: #fff;
+}
+
+.title-redemption-container {
+    background-color: #a8a8a85b;
+    border: solid white 3px;
+    border-radius: 45px;
+    text-align: center;
+    padding: 40px;
+    position: relative;
+    z-index: 10;
+    max-width: 700px;
+    margin-inline: auto;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.title-redemption-container> {
+    color: white;
+    margin-inline: auto;
+    margin-block: 4px;
+}
+
+.section-redemption .background-imgs {
+    position: absolute;
+}
+
+.img {
+    position: absolute;
+}
+
+.grass {
+    bottom: 0;
+    width: 100%;
+}
+
+.orange-one {
+    left: -94px;
+    top: 162px;
+    height: 20vh;
+}
+
+.fish-one {
+    left: 20px;
+    top: 80px;
+    height: 25vh;
+    z-index: 5;
+}
+
+.orange-two {
+    right: 80px;
+    top: -208px;
+    height: 50vh;
+}
+
+.fish-two {
+    right: 20px;
+    top: 0;
+    height: 60vh;
+    z-index: 5;
+    transform: scaleX(-1);
+}
+
+.fabric {
+    height: 400px;
+
+}
+
+.innovations {
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+}
+.innovations > div {
+    margin-block: auto;
+    z-index: 5;
+}
+
+.innovation-container {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.innovation-container div {
+    background-color: #ffffff5b;
+    border: solid white 3px;
+    border-radius: 45px;
+    padding: 40px 20px;
+    height: fit-content;
+    max-width: 400px;
+}
+
+.innovation-container h4 {
+    font-family: "Cherry Bomb One", system-ui;
+    font-size: 3rem;
+    margin-block: 4px;
+}
+
+.innovation-container img {
+    border-radius: 20px;
+}
+
+.orange-three {
+    right: -10px;
+    top: -10px;
+    height: 25vh;
+}
+
+.orange-four {
+    left: -150px;
+    top: 250px;
+    height: 60vh;
+}
+
+.orange-five {
+    left: 140px;
+    bottom: -400px;
+    height: 60vh;
+}
+
+.innovation-container.biohome {
+    position: relative;
+}
+
+.text.biohome {
+    z-index: 5;
+}
+
+.fish-three {
+    right: 160px;
+    bottom: 40px;
+    height: 25vh;
+    z-index: 2;
+    transform: scaleX(-1);
+}

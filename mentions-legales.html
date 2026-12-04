@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentions légales – Musée de l’humanité</title>
+  <meta name="description" content="Mentions légales du site « Le Musée des réussites de l’Humanité », réalisé pendant la Nuit de l’Info 2026.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Voces&display=swap" rel="stylesheet">
+
+  <style>
+    /* ------------------------------------------------------------------
+       Tokens issus de la maquette (Desktop - 6, 1606 px de large)
+       ------------------------------------------------------------------ */
+    :root {
+      --fond: #1E192E;
+      --titre: #F5F5F5;
+      --texte: #FFFFFF;
+      --bouton: #D9D9D9;
+      --bouton-texte: #000000;
+
+      /* À remplacer par la police exacte du titre si elle diffère */
+      --font-titre: "Voces", "Trebuchet MS", sans-serif;
+      --font-texte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+      --marge: max(1.25rem, 15vw);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip; /* le bandeau dépasse volontairement de l'écran */
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background: var(--fond);
+      color: var(--texte);
+      font-family: var(--font-texte);
+      font-size: clamp(1.0625rem, 1.8vw, 1.8rem);
+      line-height: 1.35;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Lien d'évitement */
+    .evitement {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      padding: .6rem 1.2rem;
+      border-radius: 999px;
+      background: var(--bouton);
+      color: var(--bouton-texte);
+      font-family: var(--font-titre);
+      text-decoration: none;
+      z-index: 10;
+    }
+    .evitement:focus { top: 1rem; }
+
+    /* ------------------------------ Titre ------------------------------ */
+    .entete {
+      padding: clamp(3rem, 10.5vw, 11rem) 1.25rem 0;
+      text-align: center;
+    }
+
+    .entete h1 {
+      margin: 0 auto;
+      font-family: var(--font-titre);
+      font-weight: 400;
+      font-size: clamp(3.25rem, 12.5vw, 12.5rem);
+      line-height: 1.07;
+      letter-spacing: .01em;
+      color: var(--titre);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+
+    /* --------------------- Bandeau courbe (la Terre) -------------------- */
+    .zone-banniere {
+      overflow-x: clip;
+      overflow-y: visible;
+    }
+
+    .banniere {
+      /* le bandeau dépasse de l'écran de chaque côté, comme dans la maquette */
+      width: 116.3vw;
+      margin: clamp(2.5rem, 5.6vw, 6rem) 0 0 -8.2vw;
+      filter: drop-shadow(28px 15px 8px rgba(0, 0, 0, .25));
+    }
+
+    .banniere__image {
+      aspect-ratio: 1868 / 560;
+      min-height: 13rem;
+      width: 100%;
+      background: #000 url("terre.jpg") center / cover no-repeat;
+      clip-path: url(#courbe);
+    }
+
+    /* ----------------------------- Contenu ----------------------------- */
+    main {
+      padding: clamp(2.5rem, 5vw, 5.5rem) var(--marge) 0;
+    }
+
+    .legal > section + section {
+      margin-top: 2.2em;
+    }
+
+    h2 {
+      margin: 0 0 .6em;
+      font-family: var(--font-texte);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 1.6em 0 .4em;
+      font-family: var(--font-texte);
+      font-weight: 600;
+      font-size: 1.15em;
+      line-height: 1.25;
+    }
+
+    p, ul, ol { margin: 0 0 1em; }
+
+    ul, ol { padding-left: 1.4em; }
+    li + li { margin-top: .3em; }
+    li::marker { color: var(--bouton); }
+
+    strong { font-weight: 600; }
+
+    .maj {
+      margin: 0 0 2.4em;
+      font-style: italic;
+    }
+
+    address {
+      font-style: normal;
+      margin: 0 0 1em;
+    }
+
+    a {
+      color: var(--texte);
+      text-decoration: underline;
+      text-decoration-color: var(--bouton);
+      text-decoration-thickness: 1px;
+      text-underline-offset: .2em;
+      overflow-wrap: anywhere;
+    }
+    a:hover { text-decoration-thickness: 2px; }
+
+    a:focus-visible,
+    .bouton:focus-visible {
+      outline: 3px solid var(--titre);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    /* ------------------------------ Bouton ----------------------------- */
+    .retour {
+      display: flex;
+      justify-content: flex-end;
+      padding: clamp(2.5rem, 4.4vw, 5rem) var(--marge) clamp(3rem, 8vw, 8rem);
+    }
+
+    .bouton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.75rem;
+      padding: 0 1.9rem;
+      border-radius: 999px;
+      background: var(--bouton);
+      color: var(--bouton-texte);
+      font-family: var(--font-titre);
+      font-size: clamp(1rem, 1.5vw, 1.5rem);
+      text-decoration: none;
+      transition: background-color .2s ease;
+    }
+    .bouton:hover { background: var(--titre); }
+    .bouton:focus-visible { border-radius: 999px; }
+
+    /* ------------------------------ Mobile ----------------------------- */
+    @media (max-width: 700px) {
+      :root { --marge: 1.25rem; }
+      .banniere__image { aspect-ratio: 1868 / 760; }
+      .retour { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bouton { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- Forme du bandeau (coordonnées normalisées issues de la maquette) -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <clipPath id="courbe" clipPathUnits="objectBoundingBox">
+      <path d="M0.4875 0 C0.3073 0 0 0.1408 0 0.1408 L0 1 C0 1 0.3017 0.7573 0.4986 0.7292 C0.6984 0.7008 1 0.9819 1 0.9819 L0.9969 0.1408 C0.9969 0.1408 0.7271 0 0.4875 0 Z"/>
+    </clipPath>
+  </svg>
+
+  <header class="entete">
+    <h1>Mentions<br>légales</h1>
+  </header>
+
+  <div class="zone-banniere" aria-hidden="true">
+    <div class="banniere">
+      <div class="banniere__image"></div>
+    </div>
+  </div>
+
+  <main id="contenu">
+    <div class="legal">
+      <p class="maj">Dernière mise à jour : 4 décembre 2026</p>
+
+      <section aria-labelledby="editeur">
+        <h2 id="editeur">1. Éditeur du site</h2>
+        <p>Ce site, « Le Musée des réussites de l’Humanité », est un projet à but <strong>non commercial et pédagogique</strong>, réalisé dans le cadre de la <strong>Nuit de l’Info 2026</strong> (20ᵉ édition, du 3 décembre 2026 à 16h39 au 4 décembre 2026 à 8h01).</p>
+        <p>Il a été conçu et développé par une équipe de sept participants :</p>
+        <ol>
+          <li>SKIRLO-CANTAZARO Eulalie</li>
+          <li>MONGO Lorina</li>
+          <li>MIRVAL SABRINA</li>
+          <li>LENOIR-DAVID Ludivine</li>
+          <li>CALMETTE Ilan</li>
+          <li>MAUCLERT Thomas</li>
+          <li>AMAR Zacharie</li>
+        </ol>
+        <p>Le site étant un projet événementiel et non professionnel, il n’a pas de directeur de publication désigné.</p>
+      </section>
+
+      <section aria-labelledby="hebergeur">
+        <h2 id="hebergeur">2. Hébergeur</h2>
+        <p>Le site est hébergé par <strong>GitHub Pages</strong>, service de GitHub, Inc.</p>
+        <address>
+          88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br>
+          <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">https://pages.github.com</a>
+        </address>
+      </section>
+
+      <section aria-labelledby="contact">
+        <h2 id="contact">3. Contact</h2>
+        <p>Aucune adresse électronique n’est associée à ce site. Pour toute remarque ou demande, vous pouvez ouvrir un ticket sur le dépôt du projet : <a href="https://github.com/favvll/nuit-de-l-info-2026" target="_blank" rel="noopener noreferrer">https://github.com/favvll/nuit-de-l-info-2026</a>.</p>
+      </section>
+
+      <section aria-labelledby="propriete">
+        <h2 id="propriete">4. Propriété intellectuelle</h2>
+
+        <h3>Contenus créés par l’équipe</h3>
+        <p>Les textes, l’identité visuelle, le design et le code de ce site ont été créés par l’équipe pendant la Nuit de l’Info 2026. Tous droits réservés.</p>
+
+        <h3>Images et éléments visuels</h3>
+        <p>Toutes les images sont libres de droits ou sous licence ouverte, provenant des banques d’images libres Pexels et Wikimédia.</p>
+
+        <h3>Marques</h3>
+        <p>SpaceX, Falcon 9, Apple, iPhone, Tesla, Model S, Nintendo, Wii, Wiimote et Instagram sont des marques appartenant à leurs propriétaires respectifs. Ce site n’est ni affilié à ces sociétés, ni approuvé ou sponsorisé par elles.</p>
+      </section>
+
+      <section aria-labelledby="fiction">
+        <h2 id="fiction">5. Contenu fictif et informatif</h2>
+        <p>Le fil narratif du site (un voyage en 2046 et des « souvenirs du futur ») est une <strong>fiction</strong> imaginée pour le sujet de la Nuit de l’Info. Les inventions présentées dans la galerie sont des faits réels, résumés à des fins de vulgarisation. Pour approfondir, référez-vous aux sources officielles et spécialisées.</p>
+      </section>
+
+      <section aria-labelledby="ia">
+        <h2 id="ia">6. Intelligence artificielle</h2>
+        <p>Le code CSS de ce site a été réalisé avec l’assistance de <strong>Claude</strong>, assistant d’IA développé par Anthropic.</p>
+      </section>
+
+      <section aria-labelledby="donnees">
+        <h2 id="donnees">7. Données personnelles et cookies</h2>
+        <p>Ce site <strong>ne collecte aucune donnée personnelle</strong> et <strong>n’utilise aucun cookie</strong>. Il ne contient ni formulaire, ni compte utilisateur, ni outil de mesure d’audience.</p>
+        <p>Comme pour tout site web, l’hébergeur (GitHub) peut enregistrer des données techniques de connexion (comme l’adresse IP) pour assurer le fonctionnement et la sécurité du service. Ces traitements relèvent de sa politique de confidentialité : <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement</a></p>
+        <p><strong>Polices Google Fonts :</strong> Ce site charge ses polices depuis les serveurs de Google Fonts. Lors de l’affichage d’une page, votre navigateur envoie donc votre adresse IP à Google.</p>
+      </section>
+
+      <section aria-labelledby="accessibilite">
+        <h2 id="accessibilite">8. Accessibilité</h2>
+        <p>Le site est conçu pour être accessible au plus grand nombre. Si vous rencontrez une difficulté d’accès à un contenu, vous pouvez nous la signaler via le dépôt du projet : <a href="https://github.com/favvll/nuit-de-l-info-2026" target="_blank" rel="noopener noreferrer">https://github.com/favvll/nuit-de-l-info-2026</a>.</p>
+      </section>
+
+      <section aria-labelledby="responsabilite">
+        <h2 id="responsabilite">9. Responsabilité</h2>
+        <ul>
+          <li>Ce projet a été réalisé en une nuit : malgré le soin apporté, il peut contenir des erreurs ou des imprécisions, et sa disponibilité n’est pas garantie.</li>
+          <li>Les liens vers des sites externes sont fournis à titre informatif. L’équipe n’est pas responsable de leur contenu.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <nav class="retour" aria-label="Retour">
+    <a class="bouton" href="index.html">&lt; retour à l’accueil</a>
+  </nav>
+</body>
+</html>
